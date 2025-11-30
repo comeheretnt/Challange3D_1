@@ -1,0 +1,20 @@
+{
+  "name": "challenge3d-racing-game",
+  "version": "1.0.0",
+  "description": "3D Racing Game with Three.js and Cannon.js",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve ."
+  },
+  "keywords": ["three.js", "cannon.js", "racing", "3d", "game"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.160.0",
+    "cannon-es": "^0.20.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}
+

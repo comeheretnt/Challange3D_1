@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&display=swap");
+
+:root {
+  font-family: "Orbitron", "Arial Black", Arial, sans-serif;
+  color: #f4f4f4;
+  --surface: rgba(44, 62, 80, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --accent: #3498db;
+  --accent-strong: #2980b9;
+  --warning: #e74c3c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #2c3e50 0%, #1a1a2e 55%, #0f0f1e 100%);
+}
+
+#gameCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#overlay,
+#welcomeScreen,
+#result {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#overlay {
+  justify-content: space-between;
+  padding: 2rem;
+}
+
+#hud {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+#hud > div {
+  pointer-events: auto;
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  padding: 0.85rem 1.25rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+}
+
+#result {
+  background: rgba(26, 26, 46, 0.95);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  transition: opacity 0.3s ease;
+  pointer-events: auto;
+  padding: 2rem;
+}
+
+#controls {
+  font-size: 0.95rem;
+  max-width: 640px;
+  line-height: 1.4;
+  color: #e0e0e0;
+}
+
+#welcomeScreen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(15, 15, 30, 0.95));
+  gap: 1rem;
+  color: #f9fafb;
+  pointer-events: auto;
+  text-align: center;
+  padding: 2rem;
+}
+
+#welcomeScreen h1 {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 900;
+  text-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+}
+
+#welcomeScreen p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin: 0.5rem 0;
+}
+
+#result h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: var(--accent-strong);
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+#result p {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #cbd5f5;
+}
+
+#result span {
+  color: var(--warning);
+  font-weight: 700;
+}
